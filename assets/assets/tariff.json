@@ -1,0 +1,23 @@
+{
+  "_note": "Jordan residential water tariff, monthly, WATER ONLY. Prices in qirsh (1 JOD = 100 qirsh). Add a new entry each January; the app uses the newest one whose effectiveFrom has passed. No code change needed.",
+  "tariffs": [
+    {
+      "year": 2026,
+      "effectiveFrom": "2026-01-01",
+      "source_ar": "تعرفة المياه المنزلية 2026، وزارة المياه والري / مياهنا · غير شريحتين 1 و4 لم يتم التحقق رسمياً",
+      "source_en": "Residential water tariff 2026, Ministry of Water and Irrigation / Miyahuna · blocks other than 1 and 4 not officially verified",
+      "assumption": "A7",
+      "flatUpToM3": 6,
+      "flatQirsh": 250,
+      "blocks": [
+        { "fromM3": 6, "toM3": 12, "qirshPerM3": 65 },
+        { "fromM3": 12, "toM3": 18, "qirshPerM3": 100 },
+        { "fromM3": 18, "toM3": 24, "qirshPerM3": 110 },
+        { "fromM3": 24, "toM3": 30, "qirshPerM3": 140 },
+        { "fromM3": 30, "toM3": 42, "qirshPerM3": 180 },
+        { "fromM3": 42, "toM3": null, "qirshPerM3": 220 }
+      ],
+      "sewage": null
+    }
+  ]
+}
