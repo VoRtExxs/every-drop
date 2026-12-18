@@ -1,0 +1,37 @@
+# Every Drop · Changelog
+
+Live app: https://vortexxs.github.io/every-drop/
+Git tags: `v1` (before the user-testing changes) and `v2` (this release).
+
+## v2 · 18/12/2026 · after user testing
+
+### Final fixes before submission (this round)
+
+| Change | Why |
+|---|---|
+| The daily allowance always equals the sum shown under it: usable water in the daily zone ÷ days to the next pumping (2,000 ÷ 7 = 286 L/day). | Under high use, Home showed "0 L/day" while the line under it said "2,000 L ÷ 7 days to pumping", so the number and its sum disagreed. |
+| When use is higher than the allowance, the allowance stays the same and a separate red line says: "You're using about 760 L/day, above your 286 L/day allowance". | Higher use is a warning about behaviour, not a change to how much water is allowed. |
+| Flexible water = allowance − (needs + any leak). The shortfall bar on Home and "Save … L a day" in Alerts use this. | Higher use and leaks still show up as a shortfall, while the allowance figure stays true. |
+| The leak no longer appears inside the allowance formula on Home. | The allowance does not subtract the leak any more, so the formula would have been wrong. |
+| New test `app/test/screens_agree_test.dart` renders Home and Alerts with the same data and checks that days left, allowance, savings and flexible litres match (3 cases: short, enough, high use). | Alerts showed "5.9 days" while Home showed "7.1". Both screens already read the one `forecast()`; the gap came from screenshots taken with different data. The test now guards it. |
+| Packages page header: "This version runs on a simulated sensor. With a package, a real sensor reads the level and alerts you." | The old text ("This version uses manual readings") was no longer true after the simulated sensor was added. |
+| Packages: removed "A sensor subscription per tank" and "App subscription: monitoring, leak alerts and tips". Each package keeps cash / 12 / 24 months with totals, "Includes installation, the app and maintenance", "App plan: 3 JOD a month, a separate line" and "Suggested price". | The removed lines contradicted the new pricing, where the app plan is one separate line. |
+| Sensor badge everywhere: "Simulated sensor · demo" / «حساس محاكاة · للعرض». | Nobody should mistake demo readings for a real sensor. |
+| The expected water bill card moved up on Home, right under the number cards, labelled "Expected bill · water only · 2026 tariff (A7)". | It was at the bottom of Home and easy to miss. The label now names the assumption. |
+
+### Earlier in v2 (deployed 17–18/12/2026)
+
+| Change | Why |
+|---|---|
+| The app opens on household setup, not sign-in. Sign-in moved under More. | Sign-in came before anything useful. |
+| 70 L per person is labelled a starting value you can change. | It is an assumption, not a fact about the household. |
+| Every number on Home has a line explaining its sum. "Based on your data" replaces "estimate" on numbers from setup; other figures carry an assumption label (A1–A7). | Numbers were not explained, and the team rule is that every number has a source or an assumption label. |
+| The hidden "margin day" was removed from the allowance. The margin is shown on its own line. | It made "lasts", "allowed" and "needed" disagree. |
+| One high-use day asks "Did you use more today?" (Yes / No, check for a leak). A leak is suspected only after two high days in a row with no emergency marked, or from the night test. An "I used more today (emergency)" button keeps such days out of the leak rule. | One high day could be reported as a leak. |
+| Plan: flexible water uses the same figure as Home. Activity amounts carry the A6 label. | Plan and Home showed different numbers. |
+| Packages with suggested prices: Lite 48 JOD or 4 × 12; Smart 144 JOD or 12 × 12 or 6 × 24; Premium 288 JOD or 24 × 12 or 12 × 24. Same total in cash or instalments, no interest. The app plan is 3 JOD a month on its own. The request form stores the chosen option. | The packages had no prices. |
+| Simulated sensor: readings every 5 minutes with a daily use profile, refills on supply day, leak simulation, and speed controls for demos. Manual entry became "Correct the reading". `docs/SENSOR_API.md` documents the real sensor interface. | So the demo works without hardware, and a real sensor can replace the simulation later. |
+| Expected water bill from the 2026 tiered residential tariff (`app/assets/tariff.json`, assumption A7), the extra cost of a leak, and a tanker vs network price comparison. | It turns litres into money people understand. |
+| Privacy text says what is kept and why: readings stay on the phone; email only with an account; name and number only when requesting a package. | Clear, honest privacy. |
+
+All numbers that are not from the user's own setup carry an assumption label. No real supplier phone numbers are used; demo data is marked "(Demo)".
