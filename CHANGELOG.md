@@ -1,7 +1,16 @@
 # Every Drop · Changelog
 
 Live app: https://vortexxs.github.io/every-drop/
-Git tags: `v1` (before the user-testing changes) and `v2` (this release).
+Git tags: `v1` (before the user-testing changes), `v2`, and `v2.1` (this release).
+
+## v2.1 · 18/12/2026 · relabel only, no behaviour change
+
+| Change | Why |
+|---|---|
+| Assumption labels renamed: A7 (2026 water tariff) → **A15**; A6 (water per activity) → **A16**. This covers the bill card ("Expected bill · water only · 2026 tariff (A15)" and the chip next to "Water bill this month"), the chips on every activity in Today's plan, the Plan subtitle in English and Arabic, `app/assets/tariff.json`, and the assumptions list in the database (migration `20261218150000_v2_1_relabel_a6_a7.sql`). | The business model register already uses A1–A14, where A6 = sales volume and A7 = 20% pay cash. One label must not mean two things. |
+| New test in `app/test/screens_agree_test.dart` fails if "A6" or "A7" appears on the rendered bill card, Home or Plan. | So the old labels cannot come back. |
+
+The v2 notes below keep the old names A6/A7 as they were at the time.
 
 ## v2 · 18/12/2026 · after user testing
 

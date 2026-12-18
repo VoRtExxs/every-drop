@@ -6,7 +6,7 @@
       "effectiveFrom": "2026-01-01",
       "source_ar": "تعرفة المياه المنزلية 2026، وزارة المياه والري / مياهنا · غير شريحتين 1 و4 لم يتم التحقق رسمياً",
       "source_en": "Residential water tariff 2026, Ministry of Water and Irrigation / Miyahuna · blocks other than 1 and 4 not officially verified",
-      "assumption": "A7",
+      "assumption": "A15",
       "flatUpToM3": 6,
       "flatQirsh": 250,
       "blocks": [
