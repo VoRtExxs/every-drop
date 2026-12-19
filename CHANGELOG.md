@@ -1,7 +1,17 @@
 # Every Drop · Changelog
 
 Live app: https://vortexxs.github.io/every-drop/
-Git tags: `v1` (before the user-testing changes), `v2`, and `v2.1` (this release).
+Git tags: `v1` (before the user-testing changes), `v2`, `v2.1`, and `v2.2` (this release).
+
+## v2.2 · 19/12/2026 · tanker ordering, partner equipment, sensor labels
+
+| Change | Why |
+|---|---|
+| Tanker page: the person picks their area on the page and types how many litres they need. The app shows the preferential price for that area (litres × the area's rate, rounded up to a quarter dinar) and the area's partner tanker (demo name, non-dialable demo number, hours, Request). Rates: near 1.30, mid 1.50, far 1.70 JOD/m³ by distance to the well, assumption **A17**; compared with the usual 1.80 JOD/m³ (**A18**, the prototype's 9 JOD per 5,000 L). | The person does not set the price: we agree a preferential price with each area's suppliers and offer it as a service. |
+| Removed "Tanker water price" (price typed by the person) and "Your tanker contacts". The "do you need a tanker?" estimate now uses the area's rate. | Same reason: the price comes from the partner agreement. |
+| Tanks, pumps and sensors page: no list of supplier prices. Tank from our partners → Smart package; pump from our partners → Premium; sensor we import and recommend → Lite. Each shows only the package price (cash or instalments) and a link to the package. | Equipment is sold only inside the packages, from our partners. |
+| Home: "Water lasts", "Daily allowance" and "Next supply" carry "From the sensor". "Essential needs" and flexible water keep "Based on your data" (they come from the number of people). | The level-based numbers come from the sensor reading. In this demo the sensor is simulated, and the badge says so. |
+| Assumption labels A1–A5 renamed A18–A22 (tanker prices, tank prices, pump prices, sensor price, arrival times); A17 added. Migration `20261219090000_v2_2_partner_tanker_rate_and_relabel.sql`. The label test now fails on any A1–A7. | The business model register uses A1–A14 for other things. |
 
 ## v2.1 · 18/12/2026 · relabel only, no behaviour change
 

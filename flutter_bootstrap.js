@@ -47,6 +47,6 @@ _flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e502
 _flutter.loader.load({
   config: { fontFallbackBaseUrl: "fallback-fonts/" },
   serviceWorkerSettings: {
-    serviceWorkerVersion: "306636981" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+    serviceWorkerVersion: "3956399186" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
   },
 });
